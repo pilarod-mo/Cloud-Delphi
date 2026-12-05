@@ -26,8 +26,6 @@ This study presents a formulation of the weighted Cloud Delphi method for standa
 \end{abstract}
 
 \begin{Introduction}
-xxxxxxxxxxxxxxxxxxxxxxxxx
-\end{Introduction}
 
 Standard setting is a central problem in educational measurement because it determines the interpretation of scores and supports consequential decisions in large-scale assessment. In particular, cut scores allow examinees to be classified into qualitatively distinct performance levels, which is essential for diagnosis, certification, and educational policy development \\citep{ferrara2026,pant2009,rodriguez2025}. Despite methodological advances over recent decades \\citep{cizek2007}, this process remains debated, largely because of the sensitivity of results to the methods employed and the variability inherent in expert judgment \\citep{jaeger1989,cizek2007}.
 
@@ -44,6 +42,9 @@ Cloud Delphi allows judges to express judgments as intervals on a continuous per
 This approach offers several advantages. First, intervals explicitly represent uncertainty in expert judgment, which is more consistent with the cognitive process involved in assessment. Second, a continuous representation of performance levels facilitates integration with IRT models. Third, all items in the bank can contribute to cut-score determination, overcoming limitations of approaches based on discrete subsets.
 
 Nevertheless, aggregating judgments is not equivalent to a probabilistic measurement model. Stability across rounds and proximity to consensus cannot alone identify a shift shared by the entire panel. Accordingly, this study distinguishes the original Cloud Delphi procedure, the two cut-score estimators that use it, and a subsequent hierarchical extension modeling relative judge effects. Their foundations and evaluation through controlled simulations are described, distinguishing available results from extensions not yet evaluated.
+
+\end{Introduction}
+
 
 \section{Previous Literature: Conceptual Foundations and Background}
 \subsection{Psychometric Foundations of Standard Setting}
