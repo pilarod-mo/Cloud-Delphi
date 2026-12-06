@@ -27,28 +27,94 @@ This study presents a formulation of the weighted Cloud Delphi method for standa
 
 \begin{Introduction}
 
-Standard setting is a central problem in educational measurement because it determines the interpretation of scores and supports consequential decisions in large-scale assessment. In particular, cut scores allow examinees to be classified into qualitatively distinct performance levels, which is essential for diagnosis, certification, and educational policy development \\citep{ferrara2026,pant2009,rodriguez2025}. Despite methodological advances over recent decades \\citep{cizek2007}, this process remains debated, largely because of the sensitivity of results to the methods employed and the variability inherent in expert judgment \\citep{jaeger1989,cizek2007}.
+Standard setting is a fundamental problem in educational measurement because it supports the interpretation of assessment scores and provides a basis for consequential decisions in educational and professional contexts. Performance standards describe qualitatively distinct levels of knowledge, skills, and competencies, whereas cut scores operationalize the boundaries between these levels on a measurement scale. Establishing these boundaries is essential for educational diagnosis, certification, and policy development \citep{ferrara2026,pant2009,rodriguez2025}. Despite substantial methodological advances over recent decades, standard setting remains a challenging process because of the sensitivity of cut scores to methodological choices and the uncertainty and variability inherent in expert judgment \citep{jaeger1989,cizek2007}.
 
-Traditional standard-setting methods have relied heavily on expert judgment, as exemplified by the Angoff and Bookmark approaches \\citep{lewis1996,sridharan2025}. However, these methods have recognized limitations, including the substantial cognitive burden placed on judges and the absence of formal mechanisms for modeling uncertainty and variability in their judgments. In response, approaches integrating psychometric models, particularly item response theory (IRT), with expert judgment have been developed to draw simultaneously on empirical item-bank information and specialists' substantive knowledge.
+Traditional standard-setting methods, such as the Angoff and Bookmark approaches, rely extensively on expert judgments to establish the relationship between assessment items and expected levels of performance \citep{lewis1996,sridharan2025}. Although these methods have been widely used in educational assessment, their implementation involves substantial cognitive demands on judges. In particular, experts are often required to express judgments in forms that may not adequately capture the imprecision associated with their assessments. While statistical procedures can be used to examine variability in judgments and the precision of the resulting cut scores, conventional judgment elicitation procedures do not necessarily provide an explicit representation of individual uncertainty at the time judgments are made.
 
-More broadly, this integration falls within the framework of latent variable modeling in psychometrics, which seeks to formally represent the relationship between empirical observations and unobserved constructs. Contemporary psychometric developments have emphasized the need for explicit models that enable the evaluation of validity, reliability, and sources of measurement error \\citep{beaujean2014,raykov2011}. These authors emphasize that psychometric models are fundamental tools for linking substantive theory to observed data and rigorously examining sources of variability in measurement processes.
+Item response theory (IRT) provides a mathematical framework for relating substantive descriptions of performance levels to a latent ability scale through calibrated item parameters. Within this framework, item characteristic curves describe the relationship between examinees' latent ability and their probability of responding correctly to individual items. The integration of expert judgment with IRT therefore makes it possible to combine substantive knowledge about the construct being assessed with empirical information about item functioning. A central methodological challenge in this context is to establish a meaningful correspondence between conceptually defined performance boundaries and their numerical representation on the latent ability scale while accounting for the uncertainty inherent in expert judgments.
 
-In this context, the method proposed by García and colleagues (2013) represents a significant advance by formally connecting the ability scale and performance levels through item characteristic curves. Cut scores are determined from combined characteristic curves representing the expected behavior of items associated with each level. However, this method assumes that items assigned to a given level represent that level homogeneously, which may be problematic in heterogeneous item banks.
+Within this framework, \citet{rodriguez2019} introduced a Cloud Delphi–based approach to standard setting that integrates expert judgments with item response theory. The distinctive feature of this approach is the representation of item locations on a continuous conceptual performance scale through interval-based judgments. Rather than requiring experts to assign items to discrete performance levels or provide precise point estimates, the method allows them to express both their central assessments and the associated imprecision. These judgments are subsequently aggregated and linked to the IRT ability scale to determine cut scores.
 
-To address this limitation, subsequent work has proposed weighting mechanisms reflecting the differential contribution of items alongside more flexible expert judgment elicitation procedures. Cloud Delphi \\citep{yangz2012} has been introduced as a tool for modeling uncertainty in judges' assessments. This approach combines elements of probability theory and fuzzy logic through the cloud model, in which a qualitative concept is represented by three parameters: expectation, entropy, and hyperentropy. Expectation captures the central value of the concept, entropy reflects its dispersion or uncertainty, and hyperentropy models variability in that uncertainty.
+The Cloud Delphi method builds upon the cloud model, which combines elements of probability theory and fuzzy logic to represent the uncertainty associated with qualitative concepts \citep{yangz2012,yangy2013}. A normal cloud is characterized by three numerical parameters: expectation, entropy, and hyperentropy. Expectation represents the central location of a concept, entropy characterizes its dispersion, and hyperentropy represents variability in entropy. Together, these parameters provide a framework for representing conceptual vagueness and random variation.
 
-Cloud Delphi allows judges to express judgments as intervals on a continuous performance scale rather than point estimates \\citep{yangy2013}. The midpoint represents the central judgment, whereas the width reflects the judge's uncertainty. Individual clouds are constructed from these intervals and subsequently aggregated into a synthetic cloud and a weighted cloud, whose expectation is interpreted as the item's location on the performance scale \\citep{rodriguez2019}. These estimates are then used to weight item characteristic curves and construct combined curves for determining cut scores on the ability scale.
+In the context of standard setting, the midpoint of each judgment interval represents the central assessment of the expert, whereas its width provides a representation of the expressed imprecision. Individual judgments are represented through clouds and aggregated through an iterative procedure involving feedback and weighted synthesis. The expectation of the resulting weighted cloud provides an estimate of the conceptual location of each item. This continuous representation makes it possible to assign differential weights to item characteristic curves according to the proximity of the items to the boundaries between performance levels.
 
-This approach offers several advantages. First, intervals explicitly represent uncertainty in expert judgment, which is more consistent with the cognitive process involved in assessment. Second, a continuous representation of performance levels facilitates integration with IRT models. Third, all items in the bank can contribute to cut-score determination, overcoming limitations of approaches based on discrete subsets.
+Despite the methodological advances introduced by \citet{rodriguez2019}, several aspects of the approach require further theoretical and statistical development. First, the conceptual performance scale is bounded, whereas the conventional normal cloud model is defined over an unbounded domain. A probabilistic formulation that explicitly accounts for the bounded nature of the scale is therefore needed. Second, the construction of combined item characteristic curves through local weighted averages may be affected by an uneven distribution of conceptual item locations around performance boundaries. Local-linear estimation provides an alternative that can reduce the first-order approximation bias associated with such distributions. Third, the statistical properties of the resulting cut score estimators require formal investigation to establish their behavior under different assessment and expert judgment conditions.
 
-Nevertheless, aggregating judgments is not equivalent to a probabilistic measurement model. Stability across rounds and proximity to consensus cannot alone identify a shift shared by the entire panel. Accordingly, this study distinguishes the original Cloud Delphi procedure, the two cut-score estimators that use it, and a subsequent hierarchical extension modeling relative judge effects. Their foundations and evaluation through controlled simulations are described, distinguishing available results from extensions not yet evaluated.
-
+Building upon the approach introduced by \citet{rodriguez2019}, the present study develops a Cloud Delphi–based standard-setting method that integrates a truncated normal cloud model with local-linear estimation of combined item characteristic curves. The proposed framework provides a basis for the probabilistic representation of expert judgments on bounded conceptual scales, their weighted aggregation, and the estimation of cut scores on the IRT ability scale. Particular attention is devoted to the statistical properties of the proposed estimators and their performance under different conditions of expert judgment uncertainty, panel composition, item calibration accuracy, and item-bank coverage. Through theoretical developments and simulation studies, this research aims to contribute to the development of statistically grounded and reproducible procedures for performance standard setting.
 \end{Introduction}
 
 
 \section{Previous Literature: Conceptual Foundations and Background}
 \subsection{Psychometric Foundations of Standard Setting}
+
+#posible desarrollo de esta seccion
+\section{Conceptual and Methodological Foundations}
+
+\subsection{Psychometric Foundations of Standard Setting}
+
+\subsection{Expert Judgment: Vagueness, Randomness, 
+and Uncertainty}
+
+\subsection{Fuzzy Sets and Membership Functions}
+
+\subsection{The Normal Cloud Model}
+
+\subsection{The Cloud Delphi Method}
+
+\subsection{Cloud Delphi-Based Standard Setting}
+
+\section{Conceptual and Methodological Foundations}
+
+\subsection{Standard Setting as a Statistical and Psychometric Problem}
+
+A fundamental issue in judgmental standard setting is the extent to which the elicitation, aggregation, and psychometric transformation of expert judgments affect the resulting cut scores. Although performance standards are substantively defined, their operationalization entails a statistical problem in which judgments and empirical item characteristics constitute distinct, potentially fallible sources of information. Consequently, the validity of the resulting cut scores depends not only on the substantive adequacy of the performance standards but also on the properties of the procedures through which these standards are operationalized.
+
+The statistical treatment of expert judgments has received considerable attention in the standard-setting literature. \citet{kane1987} examined the use of item response theory (IRT) models to evaluate the internal consistency of judgmental standard-setting procedures and to investigate alternative strategies for combining item-level judgments. Subsequently, \citet{vannijlen2008} formulated expert judgments within a random-effects modeling framework, making explicit the relationship between substantive judgments and psychometric information. More recent research has addressed the precision and bias of cut score estimators, emphasizing the importance of examining their sampling properties under different conditions of panel composition and judgment variability \citep{grochowalski2025}.
+
+These developments highlight a distinction between three related but not necessarily equivalent objectives: obtaining agreement among judges, establishing coherence between expert judgments and empirical item functioning, and achieving accurate and statistically stable cut score estimates. Agreement provides evidence of internal consistency within a panel, but does not establish the correspondence between the resulting judgments and the intended performance standards. Similarly, the empirical precision of a cut score estimator does not preclude systematic deviations arising from the judgment elicitation procedure, the aggregation rule, or the psychometric transformation.
+
+The approach introduced by \citet{rodriguez2019} provides an alternative formulation of judgmental standard setting in which expert assessments are expressed on a continuous conceptual performance scale and subsequently integrated with calibrated item characteristic curves. Unlike procedures that require judges to estimate response probabilities or assign items exclusively to discrete performance categories, this formulation allows the conceptual location of an item to be represented through interval-valued judgments. The resulting methodological framework separates the elicitation of substantive judgments from their transformation into cut scores on the latent ability scale.
+
+Formally, let \(s_j\) denote the conceptual location of item \(j\) on a bounded performance scale \(\mathcal{S}\), and let \(P_j(\theta;\boldsymbol{\xi}_j)\) denote its item characteristic curve under an IRT model with item parameter vector \(\boldsymbol{\xi}_j\). The available information consists of estimates of conceptual item locations, \(\widehat{s}_j\), and calibrated item response functions, \(P_j(\theta;\widehat{\boldsymbol{\xi}}_j)\). Both quantities are subject to uncertainty, although they originate from different data-generating mechanisms.
+
+The standard-setting problem considered here consists of estimating the latent ability values associated with a set of prespecified conceptual boundaries. For a boundary \(k\in\mathcal{S}\), consider a boundary-specific response function \(G_k(\theta)\), representing the expected item response function at that conceptual location. The corresponding cut score is defined implicitly by
+
+\[
+G_k(\theta_k)=p_0,
+\]
+
+where \(p_0\) is a prespecified reference response probability. Under the two-parameter logistic model, the choice \(p_0=0.5\) is motivated by the characterization of item difficulty as the latent ability value at which the probability of a correct response equals one-half.
+
+The methodological problem is therefore not restricted to determining an appropriate aggregation of expert judgments. It additionally requires the construction of an estimator \(\widehat{G}_k(\theta)\) from the available pairs
+
+\[
+\left\{
+\left(
+\widehat{s}_j,
+P_j(\cdot;\widehat{\boldsymbol{\xi}}_j)
+\right)
+\right\}_{j=1}^{J},
+\]
+
+such that the resulting root
+
+\[
+\widehat{G}_k(\widehat{\theta}_k)=p_0
+\]
+
+provides an appropriate estimate of the target cut score.
+
+This formulation makes explicit several sources of estimation error. Uncertainty in expert judgments affects the estimated conceptual locations and, consequently, the contribution of individual items to the estimated boundary-specific response function. Calibration error affects the item characteristic curves themselves. Finally, the approximation of the boundary-specific response function introduces an additional component of estimation error that depends on the local distribution of item locations, the smoothness of the underlying relationship, and the properties of the aggregation or smoothing procedure.
+
+In particular, the kernel-weighted aggregation considered by \citet{rodriguez2019} does not generally ensure exact centering of the contributing item locations at the target conceptual boundary. Even when a symmetric kernel is employed, asymmetry in the local distribution of item locations may produce a displacement between the target boundary and the effective center of the weighted combination. This motivates the development of an alternative estimator based on local-linear approximation, whose first-order reproduction properties provide a statistical basis for reducing this source of approximation bias.
+
+The resulting framework involves two interconnected estimation problems: the representation and aggregation of uncertain expert judgments, and the estimation of a boundary-specific response function from calibrated item characteristic curves. A rigorous treatment of the former requires distinguishing conceptual vagueness from stochastic variability, as well as specifying how these sources of uncertainty enter the representation of interval-valued judgments. These considerations motivate the probabilistic formulation of the cloud model developed in the following sections.
+
+
+# lo siguiente lo borraria
 The integration of IRT and expert judgment connects conceptually defined performance levels to an ability scale. The method of García and colleagues \\citep{garcia2013} provides a precedent for this integration through combined characteristic curves. Incorporating Cloud Delphi allows uncertainty in judgments to be represented and differential item contributions to be considered \\citep{rodriguez2019,yangz2012}.
+
 \subsection{Vagueness, Randomness, and Membership}
 Performance levels are qualitative concepts whose boundaries need not be sharp. In classical logic, membership in a set is dichotomous; in fuzzy logic, the degree of compatibility is expressed as $\\mu_A(x)\\in[0,1]$. This quantity should not be confused with the probability of an event. The possibility that an item lies near a boundary between levels justifies eliciting judgment intervals rather than requiring potentially artificial point precision.
 
